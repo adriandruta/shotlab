@@ -1,0 +1,215 @@
+:root {
+  --bg: #0f141b;
+  --surface: #171d27;
+  --raised: #202936;
+  --line: #2a3543;
+  --line-strong: #3d4a5c;
+  --text: #e7ebf1;
+  --muted: #98a5b7;
+  --accent: #e9ee4f;
+  --on-accent: #171a05;
+  --focus: #e9ee4f;
+  --main: #7cb0ff;
+  --gain: #3dd68c;
+  --loss: #ff6f75;
+  /* Chart marks; chosen to stay apart with impaired colour vision. */
+  --mark-main: #5f97f0;
+  --mark-gain: #1cb08c;
+  --mark-loss: #f4505a;
+  --mark-real: #f3a73b;
+  /* Heatmap: two poles and a neutral middle, so that colour-blind eyes still tell them apart. */
+  --heat-high: #5f97f0;
+  --heat-low: #f4505a;
+  --heat-mid: #383838;
+  --warning: #f3b65c;
+  --warning-soft: #2b2519;
+  --danger: #d5434a;
+  --shadow: 0 12px 40px rgb(0 0 0 / 45%);
+  --radius: 10px;
+  --radius-small: 7px;
+  --sans: 'Geist Variable', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Geist Mono Variable', 'Cascadia Mono', Consolas, monospace;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #e9edf2;
+  --surface: #fbfcfd;
+  --raised: #eef1f5;
+  --line: #d5dce5;
+  --line-strong: #aab5c3;
+  --text: #17202c;
+  --muted: #556273;
+  --accent: #e3e93a;
+  --on-accent: #171a05;
+  --focus: #2f6fd6;
+  --main: #2f6fd6;
+  --gain: #0a7848;
+  --loss: #c22f3a;
+  --mark-main: #2f6fd6;
+  --mark-gain: #0a7848;
+  --mark-loss: #c22f3a;
+  --mark-real: #b05e00;
+  --heat-high: #2f6fd6;
+  --heat-low: #c22f3a;
+  --heat-mid: #efefef;
+  --warning: #8a5a00;
+  --warning-soft: #fdf3df;
+  --danger: #c22f3a;
+  --shadow: 0 12px 40px rgb(30 45 65 / 22%);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+h1 {
+  font-size: 20px;
+  font-weight: 620;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+
+h2 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+}
+
+code,
+.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-size: 0.94em;
+}
+
+.num small {
+  font-family: var(--sans);
+}
+
+code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.gain {
+  color: var(--gain);
+}
+
+.loss {
+  color: var(--loss);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--main) 35%, transparent);
+}
+
+* {
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

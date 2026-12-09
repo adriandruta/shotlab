@@ -1,0 +1,245 @@
+/* Checking ShotLab against real trades */
+
+.check-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.file-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  border-style: dashed;
+  border-width: 1.5px;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.file-card > h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+}
+
+.file-card[data-over] {
+  border-color: var(--main);
+  background: color-mix(in srgb, var(--main) 7%, var(--surface));
+}
+
+.file-card[data-state='ok'] {
+  border-style: solid;
+}
+
+.file-card[data-state='error'] {
+  border-color: color-mix(in srgb, var(--loss) 60%, transparent);
+}
+
+.file-card p {
+  font-size: 13.5px;
+}
+
+.step {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--muted);
+  font: 600 12px var(--mono);
+}
+
+.file-card[data-state='ok'] .step {
+  background: var(--gain);
+  color: var(--surface);
+}
+
+.file-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.file-pick > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.check-setup {
+  display: grid;
+  gap: 14px;
+}
+
+.check-setup > h2 {
+  margin: 0;
+}
+
+.check-setup .grid {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.check-list {
+  display: grid;
+  gap: 4px;
+  padding-left: 18px;
+  font-size: 13.5px;
+}
+
+.check-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.check-history {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+}
+
+.check-history li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 13.5px;
+}
+
+.check-run {
+  display: grid;
+  gap: 12px;
+}
+
+.back-link {
+  justify-self: start;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* The comparison on a result */
+
+.check-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.check-head h2 {
+  margin: 0;
+}
+
+.check-head p {
+  margin-top: 3px;
+  font-size: 13px;
+}
+
+.check-hero {
+  font-size: 18px;
+}
+
+.check-hero b {
+  font-weight: 650;
+}
+
+.check-panel .verdict {
+  margin-top: 0;
+}
+
+.check-figures {
+  padding-top: 14px;
+}
+
+.check-reasons h3,
+.check-table-head h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.check-reasons ul {
+  display: grid;
+  gap: 4px;
+  max-width: 560px;
+  list-style: none;
+}
+
+.check-reasons li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.check-reasons li .num {
+  color: var(--muted);
+}
+
+.check-table-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.check-table-head h3 {
+  margin: 0;
+}
+
+.check-panel .table-wrap {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+}
+
+.check-kind {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.check-kind[data-kind='missed'],
+.check-kind[data-kind='extra'] {
+  border-color: color-mix(in srgb, var(--warning) 55%, transparent);
+  background: var(--warning-soft);
+}
+
+.check-why {
+  display: inline-block;
+  max-width: 46ch;
+  font-size: 13px;
+  white-space: normal;
+}
+
+.check-notes {
+  display: grid;
+  gap: 3px;
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+}
+
+.check-facts {
+  margin-top: 10px;
+}
+
+.check-facts th[scope='row'] {
+  color: var(--muted);
+  font-weight: 500;
+  text-align: left;
+}
+
+.key-square {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
